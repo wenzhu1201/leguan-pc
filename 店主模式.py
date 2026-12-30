@@ -550,7 +550,7 @@ def make_tts_wav(text: str) -> str:
 
 
 ADMIN_HTML = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
-<title>乐铺XR · 电脑端后台</title><link rel="icon" href="/static/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乐逛XR · 电脑端后台</title><link rel="icon" href="/static/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{margin:0;background:#0b111a;color:#dce6f2;font:16px/1.6 "Microsoft YaHei",system-ui}
 .wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}
@@ -572,7 +572,7 @@ button.ghost{background:#22314a} button.red{background:#8c2436}
 display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .st{color:#8ea3bd;font-size:13px} .st.saved{color:#8cf0ce}
 </style></head><body><div class="wrap">
-<h1><img src="/static/logo.png" alt="乐铺XR" style="width:34px;height:34px;border-radius:9px;vertical-align:-8px;margin-right:8px"><span id="shop">店</span> · 电脑端后台</h1>
+<h1><img src="/static/logo.png" alt="乐逛XR" style="width:34px;height:34px;border-radius:9px;vertical-align:-8px;margin-right:8px"><span id="shop">店</span> · 电脑端后台</h1>
 <div class="sub">在这里改店名、上架商品（传模型文件）、改价、删除。改完头显里的人进店就能看到；想让自己的头显也同步，双击 3_把电脑端商品推回头显.bat。</div>
 <div style="margin:-6px 0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
   <button onclick="window.open('/preview','_blank')">👁 预览：头显里长这样</button>
@@ -1301,7 +1301,7 @@ async function ttsSave(){
   $('ttsMsg').innerHTML = r.ok ? '<span class="ok">引擎已保存</span>' : '<span class="bad">保存失败</span>';
 }
 function ttsStart(){
-  $('ttsMsg').innerHTML = '<span class="bad">网页不能拉进程：在乐铺PC 窗口底部点「🎙 语音引擎 → 启动 GPT-SoVITS」</span>';
+  $('ttsMsg').innerHTML = '<span class="bad">网页不能拉进程：在乐逛PC 窗口底部点「🎙 语音引擎 → 启动 GPT-SoVITS」</span>';
 }
 async function ttsTry(){
   $('ttsMsg').textContent = '合成中，等几秒…（先点「保存引擎设置」）';
@@ -2027,7 +2027,7 @@ def announce_loop():
 def main():
     os.makedirs(MODELS, exist_ok=True)
     print("=" * 50)
-    print(" 欢乐店铺 PC · 电脑当服务器")
+    print(" 乐逛 PC · 电脑当服务器")
     print(" 店名：%s" % shop_name())
     print(" 后台：http://127.0.0.1:%d/admin" % HTTP_PORT)
     print(" 本机 IP：%s" % (", ".join(local_ips()) or "没查到"))

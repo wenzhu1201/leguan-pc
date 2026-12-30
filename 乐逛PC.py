@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""乐铺PC · 带界面的电脑端（原生窗口，不是网页）。
+"""乐逛PC · 带界面的电脑端（原生窗口，不是网页）。
 
 左边商品列表，右边改这件商品（名称/价格/介绍/闲鱼链接/摆放），
 上架新商品走弹窗；顶部改店名，底部显示公网地址。
@@ -23,7 +23,7 @@ sys.path.insert(0, BASE)
 
 LOG_DIR = os.path.join(BASE, "店")
 os.makedirs(LOG_DIR, exist_ok=True)
-LOG = os.path.join(LOG_DIR, "乐铺PC.log")
+LOG = os.path.join(LOG_DIR, "乐逛PC.log")
 
 # 模型预览图（跟官方样例后台同一套 Blender 渲染）
 PROJ = os.path.dirname(BASE)
@@ -51,7 +51,7 @@ def excepthook(t, v, tb):
     log("".join(traceback.format_exception(t, v, tb)))
     try:
         import tkinter.messagebox as mb
-        mb.showerror("乐铺PC 出错", "%s: %s" % (t.__name__, v))
+        mb.showerror("乐逛PC 出错", "%s: %s" % (t.__name__, v))
     except Exception:
         pass
 
@@ -160,7 +160,7 @@ class App:
         self.photo = None
         self.motions = be.list_motions()
 
-        root.title("乐铺PC · 电脑当服务器")
+        root.title("乐逛PC · 电脑当服务器")
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
         # 留出标题栏和任务栏的余量，保证底部那条「公网 / 语音引擎」不会被挤到屏幕外
         w, h = min(1336, sw - 48), min(860, sh - 56)
@@ -299,7 +299,7 @@ class App:
         except Exception:
             pass
 
-        ttk.Label(bar, text="乐铺PC", style="Title.TLabel").pack(side="left")
+        ttk.Label(bar, text="乐逛PC", style="Title.TLabel").pack(side="left")
         ttk.Label(bar, text="·  电脑当服务器", style="Sub.TLabel").pack(side="left", padx=(8, 18))
 
         ttk.Button(bar, text="复制公网地址", command=self.copy_url).pack(side="right")
@@ -523,7 +523,7 @@ class App:
 
     def add_parts(self):
         if not (0 <= self.cur < len(self.items)):
-            messagebox.showinfo("乐铺PC", "先在左边选一件商品")
+            messagebox.showinfo("乐逛PC", "先在左边选一件商品")
             return
         fs = filedialog.askopenfilenames(
             title="选零件（可多选：头 / 身 / 胳膊 / 腿…）", parent=self.root,
@@ -535,7 +535,7 @@ class App:
         try:
             lst += [x for x in self._copy_parts(fs) if x not in lst]
         except Exception as e:
-            messagebox.showerror("乐铺PC", "零件拷不进 店/models：%s" % e)
+            messagebox.showerror("乐逛PC", "零件拷不进 店/models：%s" % e)
             return
         log("  ◧ 「%s」加零件 %d 个" % (it.get("title"), len(fs)))
         self._set_parts(it, lst)
@@ -547,7 +547,7 @@ class App:
         lst = self._parts_of(it)
         sel = set(self.lst_parts.curselection())
         if not sel:
-            messagebox.showinfo("乐铺PC", "先在零件列表里点一个（按住 Ctrl 可以多选）")
+            messagebox.showinfo("乐逛PC", "先在零件列表里点一个（按住 Ctrl 可以多选）")
             return
         self._set_parts(it, [x for j, x in enumerate(lst) if j not in sel])
 
@@ -556,9 +556,9 @@ class App:
             return
         it = self.items[self.cur]
         if not self._parts_of(it):
-            messagebox.showinfo("乐铺PC", "这件还没有零件")
+            messagebox.showinfo("乐逛PC", "这件还没有零件")
             return
-        if not messagebox.askyesno("乐铺PC", "把「%s」的零件清空？清空后就是普通商品（模型文件不删）" % it.get("title", "")):
+        if not messagebox.askyesno("乐逛PC", "把「%s」的零件清空？清空后就是普通商品（模型文件不删）" % it.get("title", "")):
             return
         self._set_parts(it, [])
 
@@ -651,7 +651,7 @@ class App:
             py = os.path.join(d, "runtime", "python.exe")
             api = os.path.join(d, "api_v2.py")
             if not (os.path.isfile(py) and os.path.isfile(api)):
-                messagebox.showinfo("乐铺PC", "这个目录里没有 runtime\\python.exe 和 api_v2.py，先选对安装目录", parent=win)
+                messagebox.showinfo("乐逛PC", "这个目录里没有 runtime\\python.exe 和 api_v2.py，先选对安装目录", parent=win)
                 return
             host, port = "127.0.0.1", "9880"
             try:
@@ -669,7 +669,7 @@ class App:
                                  cwd=d, creationflags=flags)
                 st.set("已启动 GPT-SoVITS（%s:%s），等 20~40 秒再点「试一句」" % (host, port))
             except Exception as e:
-                messagebox.showerror("乐铺PC", "启动失败：%s" % e, parent=win)
+                messagebox.showerror("乐逛PC", "启动失败：%s" % e, parent=win)
 
         prow(box_sov, "接口地址", v_api)
         prow(box_sov, "参考音频", v_ref, "选择", pick_ref)
@@ -1122,7 +1122,7 @@ class App:
     # ── 预览图 ───────────────────────────────────────
     def gen_thumb(self):
         if not (0 <= self.cur < len(self.items)):
-            messagebox.showinfo("乐铺PC", "先在左边选一件商品")
+            messagebox.showinfo("乐逛PC", "先在左边选一件商品")
             return
         it = self.items[self.cur]
         name = os.path.basename(it.get("path") or "")
@@ -1130,7 +1130,7 @@ class App:
         if not os.path.isfile(os.path.join(be.MODELS, src)):
             src = name
         if not src.lower().endswith(MODEL_EXT):
-            messagebox.showinfo("乐铺PC", "只有 3D 模型（vrm / glb / obj…）能出预览图")
+            messagebox.showinfo("乐逛PC", "只有 3D 模型（vrm / glb / obj…）能出预览图")
             return
         self.st_tip.configure(text="正在出预览图（Blender 渲，5~10 秒）……")
 
@@ -1143,7 +1143,7 @@ class App:
     def _thumb_done(self, p):
         self.reload()
         self.on_select()
-        self.st_tip.configure(text="预览图已更新" if p else "预览图没出来（看 店\\乐铺PC.log）")
+        self.st_tip.configure(text="预览图已更新" if p else "预览图没出来（看 店\\乐逛PC.log）")
 
     def auto_thumbs(self):
         """第一次打开时把还没有预览图的模型补一遍，后台慢慢渲，不挡界面"""
@@ -1174,7 +1174,7 @@ class App:
 
     def apply_motion_cur(self):
         if not (0 <= self.cur < len(self.items)):
-            messagebox.showinfo("乐铺PC", "先在左边选一件商品")
+            messagebox.showinfo("乐逛PC", "先在左边选一件商品")
             return
         it = self.items[self.cur]
         label = self.v_motion.get()
@@ -1197,7 +1197,7 @@ class App:
             pass
         baked, err = be.bake_motion(os.path.join(be.MODELS, src), mid)
         if not baked:
-            messagebox.showerror("乐铺PC", err or "套动作失败")
+            messagebox.showerror("乐逛PC", err or "套动作失败")
             self.st_tip.configure(text="套动作失败：%s" % err)
             return
         it["src"] = src
@@ -1221,7 +1221,7 @@ class App:
             if os.path.normcase(f) != os.path.normcase(dst):
                 shutil.copy2(f, dst)
         except Exception as e:
-            messagebox.showerror("乐铺PC", "动作文件放不进去：%s" % e)
+            messagebox.showerror("乐逛PC", "动作文件放不进去：%s" % e)
             return
         self.cb_motion.configure(values=self._motion_values())
         self.st_tip.configure(text="动作已进动作库：%s（下拉里选到它，再点「套用动作」）" % os.path.basename(f))
@@ -1290,7 +1290,7 @@ class App:
 
     def save_item(self):
         if not (0 <= self.cur < len(self.items)):
-            messagebox.showinfo("乐铺PC", "先在左边选一件商品")
+            messagebox.showinfo("乐逛PC", "先在左边选一件商品")
             return
         if self._autosave_job:
             try:
@@ -1311,12 +1311,12 @@ class App:
 
     def tts_cur(self):
         if not (0 <= self.cur < len(self.items)):
-            messagebox.showinfo("乐铺PC", "先在左边选一件商品")
+            messagebox.showinfo("乐逛PC", "先在左边选一件商品")
             return
         it = self.items[self.cur]
         text = (it.get("desc") or it.get("title") or "").strip()
         if not text:
-            messagebox.showinfo("乐铺PC", "先写这件的商品介绍或商品名，用它来合成语音")
+            messagebox.showinfo("乐逛PC", "先写这件的商品介绍或商品名，用它来合成语音")
             return
         name = be.make_tts_wav(text)
         if name:
@@ -1325,12 +1325,12 @@ class App:
                 self.items[self.cur]["audio"] = name
             self.st_saved.configure(text="已自动保存 ♪ %s" % name)
         else:
-            messagebox.showinfo("乐铺PC", "合成失败：电脑需要 Windows 自带语音")
+            messagebox.showinfo("乐逛PC", "合成失败：电脑需要 Windows 自带语音")
 
     def pick_audio(self):
         """给这件商品配一段音频：语音介绍 / 背景音乐都行，选完拷进店目录并自动记下"""
         if not (0 <= self.cur < len(self.items)):
-            messagebox.showinfo("乐铺PC", "先在左边选一件商品")
+            messagebox.showinfo("乐逛PC", "先在左边选一件商品")
             return
         p = filedialog.askopenfilename(
             title="选这段商品配音频（语音介绍 / 背景音乐 / 环境音）",
@@ -1344,7 +1344,7 @@ class App:
             os.makedirs(be.MODELS, exist_ok=True)
             shutil.copyfile(p, os.path.join(be.MODELS, name))
         except Exception as e:
-            messagebox.showinfo("乐铺PC", "拷进店目录失败：%s" % e)
+            messagebox.showinfo("乐逛PC", "拷进店目录失败：%s" % e)
             return
         self.v_audio.set(name)
         if 0 <= self.cur < len(self.items):
@@ -1359,7 +1359,7 @@ class App:
     def play_cur(self):
         a = self.v_audio.get().strip()
         if not a:
-            messagebox.showinfo("乐铺PC", "这件还没有语音：填文件名/网址，或点「♪ 合成语音」")
+            messagebox.showinfo("乐逛PC", "这件还没有语音：填文件名/网址，或点「♪ 合成语音」")
             return
         if a.lower().startswith("http"):
             webbrowser.open(a)
@@ -1368,13 +1368,13 @@ class App:
         if os.path.isfile(p):
             os.startfile(p)
         else:
-            messagebox.showinfo("乐铺PC", "找不到语音文件：%s" % p)
+            messagebox.showinfo("乐逛PC", "找不到语音文件：%s" % p)
 
     def del_item(self):
         if not (0 <= self.cur < len(self.items)):
             return
         it = self.items[self.cur]
-        if not messagebox.askyesno("乐铺PC", "删掉「%s」？模型文件留在 models 里不删。" % it.get("title", "")):
+        if not messagebox.askyesno("乐逛PC", "删掉「%s」？模型文件留在 models 里不删。" % it.get("title", "")):
             return
         self.items.pop(self.cur)
         be.write_catalog(self.items)
@@ -1383,7 +1383,7 @@ class App:
         self.st_tip.configure(text="已删除")
 
     def save_name(self):
-        n = self.name_var.get().strip() or "乐铺XR"
+        n = self.name_var.get().strip() or "乐逛XR"
         with open(be.NAME_FILE, "w", encoding="utf-8") as f:
             f.write(n)
         cur = be.current_shop()
@@ -1432,13 +1432,13 @@ class App:
         def tts_add():
             text = v_d.get().strip() or v_t.get().strip()
             if not text:
-                messagebox.showinfo("乐铺PC", "先写介绍或商品名，用它合成语音", parent=win)
+                messagebox.showinfo("乐逛PC", "先写介绍或商品名，用它合成语音", parent=win)
                 return
             name = be.make_tts_wav(text)
             if name:
                 v_a.set(name)
             else:
-                messagebox.showinfo("乐铺PC", "合成失败：电脑需要 Windows 自带语音", parent=win)
+                messagebox.showinfo("乐逛PC", "合成失败：电脑需要 Windows 自带语音", parent=win)
 
         ttk.Button(fa, text="选语音", command=pick_audio).pack(side="left", padx=(6, 0))
         ttk.Button(fa, text="♪合成", command=tts_add).pack(side="left", padx=(6, 0))
@@ -1503,7 +1503,7 @@ class App:
                 if os.path.normcase(f) != os.path.normcase(dst):
                     shutil.copy2(f, dst)
             except Exception as e:
-                messagebox.showerror("乐铺PC", "动作文件放不进去：%s" % e, parent=win)
+                messagebox.showerror("乐逛PC", "动作文件放不进去：%s" % e, parent=win)
                 return
             motions[:] = be.list_motions()
             cb.configure(values=[App._NO_MOTION] + [m["label"] for m in motions])
@@ -1511,7 +1511,7 @@ class App:
                 if m["id"].endswith(os.path.basename(f)) or m["label"].startswith(os.path.splitext(os.path.basename(f))[0]):
                     v_m.set(m["label"])
                     break
-            messagebox.showinfo("乐铺PC", "动作已进动作库：%s" % os.path.basename(f), parent=win)
+            messagebox.showinfo("乐逛PC", "动作已进动作库：%s" % os.path.basename(f), parent=win)
 
         ttk.Button(mrow, text="＋上传动作", command=upload_motion_here).pack(side="left", padx=(6, 0))
 
@@ -1520,10 +1520,10 @@ class App:
             src = v_f.get().strip()
             pf = list(part_files)
             if not title:
-                messagebox.showinfo("乐铺PC", "先写商品名", parent=win)
+                messagebox.showinfo("乐逛PC", "先写商品名", parent=win)
                 return
             if (not src or not os.path.isfile(src)) and len(pf) < 2:
-                messagebox.showinfo("乐铺PC", "先选一个文件（模型 / 声音 / 图片），或者选至少 2 个零件", parent=win)
+                messagebox.showinfo("乐逛PC", "先选一个文件（模型 / 声音 / 图片），或者选至少 2 个零件", parent=win)
                 return
             os.makedirs(be.MODELS, exist_ok=True)
             parts = []
@@ -1531,7 +1531,7 @@ class App:
                 try:
                     parts = self._copy_parts(pf)
                 except Exception as e:
-                    messagebox.showerror("乐铺PC", "零件拷不进去：%s" % e, parent=win)
+                    messagebox.showerror("乐逛PC", "零件拷不进去：%s" % e, parent=win)
                     return
             name = ""
             dst = ""
@@ -1561,7 +1561,7 @@ class App:
                 if baked:
                     model_name, mlabel = baked, v_m.get()
                 else:
-                    messagebox.showinfo("乐铺PC", "动作没套上：%s（模型照常上架）" % err, parent=win)
+                    messagebox.showinfo("乐逛PC", "动作没套上：%s（模型照常上架）" % err, parent=win)
             item = {
                 "title": title,
                 "price": v_p.get().strip() or "面议",
@@ -1604,7 +1604,7 @@ class App:
             if v6:
                 u = "http://[%s]:%d" % (v6, be.HTTP_PORT)
         if not u:
-            messagebox.showinfo("乐铺PC", "公网地址还在申请，等十几秒再点")
+            messagebox.showinfo("乐逛PC", "公网地址还在申请，等十几秒再点")
             return
         self.root.clipboard_clear()
         self.root.clipboard_append(u)
@@ -1673,8 +1673,8 @@ def start_backend():
             import tkinter.messagebox as _mb
             import webbrowser as _wb
             if _mb.askyesno(
-                    "乐铺PC 已经在开着了",
-                    "端口 %d 被占用：多半已经有一个乐铺PC（或店主模式）在跑。\n\n"
+                    "乐逛PC 已经在开着了",
+                    "端口 %d 被占用：多半已经有一个乐逛PC（或店主模式）在跑。\n\n"
                     "点「是」直接打开网页后台 http://127.0.0.1:%d/admin\n"
                     "想开新的窗口版：先把那个旧的关掉，再双击一次。"
                     % (be.HTTP_PORT, be.HTTP_PORT)):
@@ -1685,7 +1685,7 @@ def start_backend():
     s.close()
     os.makedirs(be.MODELS, exist_ok=True)
     log("=" * 46)
-    log(" 乐铺PC · 电脑当服务器  店名=%s" % be.shop_name())
+    log(" 乐逛PC · 电脑当服务器  店名=%s" % be.shop_name())
     log("=" * 46)
     for fn in (be.serve_discovery, be.serve_voice, be.serve_http, be.start_tunnel, be.announce_loop):
         threading.Thread(target=fn, daemon=True).start()
