@@ -1,0 +1,43 @@
+# 商品模型与备份（体积大，不进仓库）
+店/models/
+店/_前任商品备份_*/
+店/*.log
+店/*.bak*
+__pycache__/
+*.pyc
+run.log
+run.err
+
+# 打包产物与临时文件
+build/
+dist/
+*.exe
+*.exe.bak*
+*.bak*
+_pyi.*
+*.spec
+
+# 店数据（你自己店里那批商品、店名、店铺链接、设备号，不进仓库）
+店/catalog.json
+店/shop.json
+店/店名.txt
+店/pc_id.txt
+店/shops.json
+店/tts.json
+店/缩略图/
+店/web/
+_店数据备份_*/
+
+# 商品模型 / 音频 / 商品照片（属于店里自己的货）
+*.glb
+*.vrm
+*.fbx
+*.ply
+*.spz
+*.sog
+*.m4a
+*.mp3
+*.wav
+*.ogg
+乐铺PC_*.png
+做歌词.html
